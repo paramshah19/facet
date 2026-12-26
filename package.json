@@ -1,0 +1,32 @@
+{
+  "name": "facet",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.0",
+  "description": "Facet: a free, open-source, self-hostable collaborative design tool.",
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "web",
+    "mcp"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,magenta \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run build -w web",
+    "start": "npm run start -w server",
+    "typecheck": "tsc -p shared && tsc -p server && tsc -p web && tsc -p mcp",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "lint": "eslint .",
+    "app:install": "node scripts/make-icons.mjs && npm run build && npm install --prefix desktop && npm run package --prefix desktop && powershell -NoProfile -ExecutionPolicy Bypass -File launcher/install.ps1",
+    "app:uninstall": "powershell -NoProfile -ExecutionPolicy Bypass -File launcher/install.ps1 -Uninstall"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.50.0",
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.0"
+  }
+}

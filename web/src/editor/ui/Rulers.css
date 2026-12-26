@@ -1,0 +1,40 @@
+.ed-rulers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  font-family: var(--font-ui);
+}
+.ed-ruler {
+  position: absolute;
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  font-size: 9px;
+}
+.ed-ruler-h {
+  top: 0;
+  left: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.ed-ruler-v {
+  top: 20px;
+  left: 0;
+  border-right: 1px solid var(--border);
+}
+.ed-ruler line {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+.ed-ruler text {
+  fill: var(--text-muted);
+}
+.ed-ruler-corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}

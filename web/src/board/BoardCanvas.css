@@ -1,0 +1,77 @@
+/* BoardCanvas: the whiteboard drawing surface. Colours follow FigJam. */
+.bd-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  outline: none;
+  touch-action: none;
+  background: #f5f5f5;
+  --selection: #0d99ff;
+}
+:root[data-theme='dark'] .bd-canvas {
+  background: #1e1e1e;
+}
+.bd-canvas-el {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.bd-overlays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* custom tool cursors win over the design controller's per-move cursor writes */
+.bd-canvas[data-tool='shape'] .bd-canvas-el,
+.bd-canvas[data-tool='section'] .bd-canvas-el,
+.bd-canvas[data-tool='connector'] .bd-canvas-el,
+.bd-canvas[data-tool='marker'] .bd-canvas-el {
+  cursor: crosshair !important;
+}
+.bd-canvas[data-tool='sticky'] .bd-canvas-el {
+  cursor: copy !important;
+}
+.bd-text-box {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 5;
+}
+.bd-text-input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  resize: none;
+  overflow: hidden;
+  user-select: text;
+  white-space: pre-wrap;
+  caret-color: #0d99ff;
+}
+.bd-text-input:focus-visible {
+  box-shadow: none;
+}
+/* plain text nodes use the design editor's textarea */
+.bd-canvas .ed-text-editor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  user-select: text;
+  z-index: 5;
+}

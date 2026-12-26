@@ -1,0 +1,244 @@
+/* Prototype viewer + panel. Class prefixes: proto- (viewer), pp- is taken by design tools, so the panel uses proto-p- */
+.proto-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #1d1c27;
+  color: #ecebf5;
+  font-size: var(--font-size-ui);
+}
+.proto-state {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  text-align: center;
+  color: var(--text);
+}
+.proto-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  background: #16151f;
+  border-bottom: 1px solid #2e2d3d;
+}
+.proto-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: var(--radius);
+}
+.proto-link:hover {
+  background: #2a2938;
+}
+.proto-title {
+  font-weight: 600;
+}
+.proto-spacer {
+  flex: 1;
+}
+.proto-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.proto-btn:hover:not(:disabled) {
+  background: #2a2938;
+}
+.proto-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.proto-btn:focus-visible,
+.proto-link:focus-visible,
+.proto-picker select:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.proto-picker select {
+  height: 28px;
+  max-width: 220px;
+  padding: 0 8px;
+  border: 1px solid #3d3c50;
+  border-radius: var(--radius);
+  background: #1f1e2b;
+  color: inherit;
+  font: inherit;
+}
+.proto-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.proto-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.proto-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.proto-hints {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.proto-hints span {
+  position: absolute;
+  background: rgba(124, 108, 255, 0.28);
+  border: 1.5px solid #7c6cff;
+  border-radius: 3px;
+}
+.proto-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  color: #a3a2b8;
+}
+.proto-foot {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  padding: 6px;
+  color: #8f8ea6;
+  font-size: var(--font-size-sm);
+  background: #16151f;
+}
+
+/* editor panel */
+.proto-p {
+  padding: 10px 12px 16px;
+  display: grid;
+  gap: 12px;
+}
+.proto-p h3 {
+  margin: 0 0 6px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.proto-p select,
+.proto-p input[type='number'],
+.proto-p input[type='text'],
+.proto-p input[type='url'] {
+  width: 100%;
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+  color: var(--text);
+  font: inherit;
+}
+.proto-p select:focus-visible,
+.proto-p input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+.proto-p .proto-hint {
+  margin: 0;
+  color: var(--text-muted);
+}
+.proto-card {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-sunken);
+}
+.proto-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+}
+.proto-field {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+}
+.proto-row {
+  display: flex;
+  gap: 6px;
+}
+.proto-row > * {
+  flex: 1;
+}
+.proto-pbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.proto-pbtn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+.proto-pbtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.proto-pbtn:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.proto-pbtn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+.proto-pbtn-primary:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+
+/* arrows on the canvas */
+.proto-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.proto-flow-badge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px 1px 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+}

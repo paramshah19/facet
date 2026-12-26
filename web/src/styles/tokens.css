@@ -1,0 +1,108 @@
+/* Facet design tokens. Use these variables everywhere; never hard-code UI colors. */
+:root {
+  --font-ui: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  /* brand */
+  /* accent fills carry white text: 5.2:1 and 6.4:1 (the selection color below stays the lighter brand tone) */
+  --accent: #6252f5;
+  --accent-strong: #5242e6;
+  --accent-text: #5242e6; /* accent-colored text and icons on panel backgrounds */
+  --accent-soft: #ece9ff;
+  --accent-contrast: #ffffff;
+
+  /* surfaces */
+  --bg-app: #f4f4f7;
+  --bg-panel: #ffffff;
+  --bg-sunken: #f0f0f4;
+  --bg-hover: #f2f1f7;
+  --bg-active: #e8e6f5;
+  --bg-canvas: #ededf1;
+  --bg-inverse: #1b1a2e;
+
+  /* text */
+  --text: #1b1a2e;
+  --text-muted: #5a5970;
+  --text-faint: #666579;
+  --text-inverse: #ffffff;
+
+  /* lines */
+  --border: #e3e2ea;
+  --border-strong: #cfcedb;
+  --focus-ring: 0 0 0 2px var(--accent);
+
+  /* status */
+  --danger: #cd2b31;
+  --danger-fill: #cd2b31; /* background behind white text; stays dark in both themes */
+  --warning: #f5a524;
+  --success: #2fb67c;
+
+  /* canvas chrome */
+  --selection: #7c6cff;
+  --hover-outline: #7c6cff;
+  --component: #b34fe0;
+  --snap-guide: #ff4f79;
+
+  /* sizing */
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 10px;
+  --topbar-h: 44px;
+  --panel-w: 248px;
+  --font-size-ui: 12px;
+  --font-size-sm: 11px;
+  --font-size-lg: 14px;
+
+  --shadow-pop: 0 6px 24px rgba(20, 18, 40, 0.14), 0 1px 3px rgba(20, 18, 40, 0.1);
+}
+
+:root[data-theme='dark'] {
+  --bg-app: #16151f;
+  --bg-panel: #1f1e2b;
+  --bg-sunken: #191823;
+  --bg-hover: #2a2938;
+  --bg-active: #343247;
+  --bg-canvas: #121118;
+  --text: #ecebf5;
+  --text-muted: #a3a2b8;
+  --text-faint: #9796ad;
+  --border: #2e2d3d;
+  --border-strong: #3d3c50;
+  --accent-soft: #2c2850;
+  --accent-text: #a99fff;
+  --danger: #ff6b70;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: var(--font-size-ui);
+  color: var(--text);
+  background: var(--bg-app);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}

@@ -1,0 +1,926 @@
+/* Board (FigJam-style) chrome. All tokens are scoped to .jam; the global tokens.css is untouched.
+   Values follow FigJam. */
+
+.jam {
+  --jam-font: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --jam-bg: #f5f5f5;
+  --jam-dot: #d0d0d0;
+  --jam-white: #ffffff;
+  --jam-icon: rgba(0, 0, 0, 0.898);
+  --jam-text: rgba(0, 0, 0, 0.898);
+  --jam-muted: rgba(0, 0, 0, 0.5);
+  --jam-purple: #9747ff;
+  --jam-blue: #0d99ff;
+  --jam-hover: rgba(0, 0, 0, 0.06);
+  --jam-dark: #1e1e1e;
+  --jam-dark-2: #2c2c2c;
+  --jam-dark-hover: rgba(255, 255, 255, 0.12);
+  --jam-shadow: 0 0 0.5px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.15);
+  --jam-shadow-pop: 0 0 0.5px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.22), 0 8px 24px rgba(0, 0, 0, 0.18);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--jam-bg);
+  color: var(--jam-text);
+  font-family: var(--jam-font);
+  font-size: 11px;
+  line-height: 1.3;
+  font-feature-settings: 'cv11', 'ss01';
+  user-select: none;
+}
+.jam *,
+.jam *::before,
+.jam *::after {
+  box-sizing: border-box;
+}
+.jam button {
+  font: inherit;
+  color: inherit;
+}
+
+.jam-canvas {
+  position: absolute;
+  inset: 0;
+}
+.jam-placeholder {
+  position: absolute;
+  inset: 0;
+  background-color: var(--jam-bg);
+  background-image: radial-gradient(circle, var(--jam-dot) 1px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+.jam-state {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.jam-spinner {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid #e6e6e6;
+  border-top-color: var(--jam-purple);
+  animation: jam-spin 0.8s linear infinite;
+}
+@keyframes jam-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- pills ---------- */
+
+.jam-pill {
+  position: absolute;
+  top: 12px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 8px;
+  background: var(--jam-white);
+  border-radius: 13px;
+  box-shadow: var(--jam-shadow);
+}
+.jam-topleft {
+  left: 12px;
+  gap: 4px;
+}
+.jam-topright {
+  right: 12px;
+  gap: 8px;
+}
+.jam-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+}
+.jam-logo:hover,
+.jam-iconbtn:hover {
+  background: var(--jam-hover);
+}
+.jam-filename {
+  min-width: 48px;
+  max-width: 240px;
+  height: 32px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--jam-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.032px;
+  text-overflow: ellipsis;
+}
+.jam-filename:hover {
+  background: var(--jam-hover);
+}
+.jam-filename:focus {
+  outline: 2px solid var(--jam-blue);
+  outline-offset: -1px;
+  background: #fff;
+  user-select: text;
+}
+.jam-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  margin-right: 4px;
+  border-radius: 4px;
+  background: #f3eaff;
+  color: #7a2fe0;
+  font-size: 11px;
+  font-weight: 450;
+}
+.jam-vdiv {
+  width: 1px;
+  height: 48px;
+  margin: 0 4px 0 6px;
+  background: rgba(0, 0, 0, 0.09);
+}
+.jam-iconbtn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--jam-icon);
+  cursor: pointer;
+}
+.jam-iconbtn[aria-pressed='true'] {
+  background: var(--jam-hover);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Share button: reuse the collab ShareButton, restyled (55x32, #9747ff, radius 5) */
+.jam-topright .collab-share-btn {
+  width: 55px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: var(--jam-purple);
+  color: #fff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 450;
+}
+.jam-topright .collab-share-btn:hover {
+  background: #8a3df5;
+}
+.jam-topright .collab-avatars {
+  display: flex;
+  align-items: center;
+}
+
+/* ---------- tooltips ---------- */
+
+.jam-tipwrap {
+  position: relative;
+  display: inline-flex;
+}
+.jam-tip {
+  position: absolute;
+  left: 50%;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: var(--jam-dark);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 450;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.08s;
+}
+.jam-tip[data-side='top'] {
+  bottom: calc(100% + 8px);
+}
+.jam-tip[data-side='bottom'] {
+  top: calc(100% + 8px);
+}
+.jam-tip kbd {
+  font: inherit;
+  color: rgba(255, 255, 255, 0.6);
+}
+.jam-tipwrap:hover > .jam-tip,
+.jam-tipwrap:focus-within > .jam-tip {
+  opacity: 1;
+  transition-delay: 0.35s;
+}
+.jam-ctx .jam-tip {
+  top: auto;
+  bottom: calc(100% + 12px);
+}
+
+/* ---------- bottom toolbar ---------- */
+
+.jam-bottom {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 20;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  height: 48px;
+  padding: 0 8px;
+  background: var(--jam-white);
+  border-radius: 13px;
+  box-shadow: var(--jam-shadow);
+}
+.jam-bottom > .jam-tipwrap,
+.jam-bottom > .jam-drop,
+.jam-bottom > .jam-drawerwrap {
+  align-self: center;
+}
+.jam-bottom > .jam-drawerwrap {
+  align-self: flex-end;
+}
+.jam-bdiv {
+  align-self: center;
+  width: 1px;
+  height: 48px;
+  background: rgba(0, 0, 0, 0.09);
+}
+.jam-tool,
+.jam-tbtn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--jam-icon);
+  cursor: pointer;
+}
+.jam-tool:hover:not([data-active]) {
+  background: var(--jam-hover);
+}
+.jam-tool[data-active] {
+  background: var(--jam-purple);
+  color: #fff;
+}
+.jam-tool[data-soon] {
+  opacity: 0.4;
+  cursor: default;
+}
+.jam-more > .jam-tbtn,
+.jam-bottom .jam-more .jam-tbtn {
+  border-radius: 50%;
+  background: #f0f0f0;
+}
+.jam-bottom .jam-tbtn {
+  width: 32px;
+  height: 32px;
+}
+.jam-bottom .jam-tbtn:hover {
+  background: var(--jam-hover);
+}
+.jam-bottom .jam-tbtn[aria-expanded='true'] {
+  background: var(--jam-hover);
+}
+
+/* drawer items: 40 high, rounded top, flush with the toolbar's bottom edge, glyph clipped */
+.jam-drawer {
+  position: relative;
+  display: block;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  overflow: hidden;
+  cursor: pointer;
+}
+.jam-drawer--marker {
+  width: 48px;
+}
+.jam-drawer--sticky,
+.jam-drawer--shapes {
+  width: 64px;
+}
+.jam-drawer svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transition: transform 0.12s;
+}
+.jam-drawer:hover svg {
+  transform: translateY(-3px);
+}
+.jam-drawer[data-active] {
+  background: var(--jam-purple);
+}
+.jam-drawer--marker[data-active] svg,
+.jam-drawer--sticky[data-active] svg,
+.jam-drawer--shapes[data-active] svg {
+  transform: translateY(-3px);
+}
+.jam-stickyglyph path:first-child {
+  fill: var(--sticky, #ffe299);
+}
+.jam-stickyglyph {
+  display: contents;
+}
+.jam-drawer--sticky svg {
+  left: -2px;
+  width: 68px;
+  height: 42px;
+}
+.jam-drawerwrap {
+  position: relative;
+  display: flex;
+}
+.jam-drawerwrap > .jam-tipwrap {
+  display: flex;
+}
+
+/* ---------- popovers & menus ---------- */
+
+.jam-drop {
+  position: relative;
+  display: inline-flex;
+}
+.jam-pop {
+  position: absolute;
+  z-index: 50;
+  min-width: 160px;
+  padding: 6px;
+  border-radius: 8px;
+  background: var(--jam-dark);
+  color: #fff;
+  box-shadow: var(--jam-shadow-pop);
+  font-size: 11px;
+}
+.jam-pop--bottom {
+  top: calc(100% + 8px);
+}
+.jam-pop--top {
+  bottom: calc(100% + 12px);
+}
+.jam-pop--start {
+  left: 0;
+}
+.jam-pop--end {
+  right: 0;
+}
+.jam-pop--center {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.jam-pop--wide {
+  min-width: 280px;
+}
+.jam-pop--grid {
+  min-width: 0;
+}
+.jam-mainpop {
+  min-width: 220px;
+}
+.jam-zoompop {
+  min-width: 190px;
+}
+.jam-pop[class*='jam-pop--'] .jam-pop {
+  position: static;
+}
+.jam-list {
+  display: grid;
+  gap: 1px;
+}
+.jam-li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 8px 0 4px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 450;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.jam-li:hover:not(:disabled),
+.jam-li:focus-visible {
+  background: var(--jam-blue);
+  outline: none;
+}
+.jam-li:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.jam-li-check {
+  width: 14px;
+  text-align: center;
+  font-size: 11px;
+}
+.jam-li-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+}
+.jam-li-label {
+  flex: 1;
+}
+.jam-li-kbd {
+  margin-left: 16px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.jam-li:hover .jam-li-kbd {
+  color: rgba(255, 255, 255, 0.85);
+}
+.jam-sep-h {
+  height: 1px;
+  margin: 4px -6px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.jam-subexport {
+  margin-left: 18px;
+  padding-left: 4px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* swatches */
+.jam-swatches {
+  display: grid;
+  gap: 6px;
+  padding: 4px;
+}
+.jam-swrow {
+  display: flex;
+  gap: 6px;
+}
+.jam-sw {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+}
+.jam-sw:hover {
+  transform: scale(1.12);
+}
+.jam-sw[aria-pressed='true'] {
+  outline: 2px solid var(--jam-blue);
+  outline-offset: 2px;
+}
+.jam-sw--lg {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+.jam-stickypop {
+  display: grid;
+  grid-template-columns: repeat(5, 28px);
+  gap: 8px;
+  padding: 6px;
+}
+
+/* shape grid */
+.jam-shapepop {
+  min-width: 232px;
+}
+.jam-shapegrid {
+  display: grid;
+  grid-template-columns: repeat(5, 36px);
+  gap: 2px;
+  padding: 2px;
+}
+.jam-shapebtn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.jam-shapebtn:hover {
+  background: var(--jam-dark-hover);
+}
+.jam-shapebtn[aria-pressed='true'] {
+  background: var(--jam-blue);
+}
+
+/* ---------- contextual toolbar ---------- */
+
+.jam-ctx {
+  position: absolute;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--jam-dark);
+  color: #fff;
+  box-shadow: var(--jam-shadow-pop);
+  white-space: nowrap;
+}
+.jam-ctx .jam-tbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 4px;
+  border-radius: 5px;
+  color: #fff;
+}
+.jam-ctx .jam-tbtn:hover,
+.jam-ctx .jam-tbtn[aria-expanded='true'] {
+  background: var(--jam-dark-hover);
+}
+.jam-ctx .jam-tbtn[data-on] {
+  background: rgba(255, 255, 255, 0.2);
+}
+.jam-tdiv {
+  align-self: center;
+  width: 1px;
+  height: 32px;
+  margin: 0 2px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.jam-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+.jam-size .jam-tbtn {
+  min-width: 64px;
+  justify-content: space-between;
+}
+.jam-size-label {
+  font-size: 11px;
+  font-weight: 550;
+}
+.jam-authorbtn {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+}
+.jam-authorbtn.is-on {
+  background: var(--jam-purple);
+}
+.jam-ctx .jam-pop {
+  top: calc(100% + 8px);
+}
+.jam-ctx .jam-pop--end {
+  right: 0;
+}
+.jam-inpop {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.jam-inpop input {
+  flex: 1;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  background: var(--jam-dark-2);
+  color: #fff;
+  font: inherit;
+  font-size: 11px;
+  user-select: text;
+}
+.jam-inpop input:focus {
+  outline: 2px solid var(--jam-blue);
+  outline-offset: -1px;
+}
+.jam-inpop input[aria-invalid='true'] {
+  outline: 2px solid #f24822;
+}
+.jam-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--jam-purple);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 450;
+  text-decoration: none;
+  cursor: pointer;
+}
+.jam-pill-btn--ghost {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+.jam-ends {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.jam-ends-h {
+  padding: 4px 8px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.jam-li[aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.16);
+}
+.jam-li[aria-pressed='true']:hover {
+  background: var(--jam-blue);
+}
+
+/* ---------- shape picker (connector dropped on empty canvas) ---------- */
+
+.jam-picker {
+  position: absolute;
+  z-index: 40;
+  width: 154px;
+  padding: 6px;
+  border-radius: 8px;
+  background: var(--jam-dark);
+  color: #fff;
+  box-shadow: var(--jam-shadow-pop);
+}
+.jam-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 34px);
+  gap: 2px;
+}
+.jam-picker-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.jam-picker-btn:hover,
+.jam-picker-btn:focus-visible {
+  background: var(--jam-dark-hover);
+  outline: none;
+}
+.jam-picker-tip {
+  position: absolute;
+  left: 50%;
+  top: 76px;
+  transform: translateX(-50%);
+  padding: 2px 4px;
+  font-size: 11px;
+  font-weight: 550;
+  pointer-events: none;
+}
+.jam-picker-another {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 30px;
+  margin-top: 18px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+  cursor: pointer;
+}
+.jam-picker-another:hover {
+  background: var(--jam-dark-hover);
+}
+
+/* ---------- bottom right ---------- */
+
+.jam-br {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.jam-zoompill {
+  display: flex;
+  height: 30px;
+  border-radius: 17px;
+  background: var(--jam-white);
+  box-shadow: var(--jam-shadow);
+  overflow: hidden;
+}
+.jam-zbtn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--jam-icon);
+  cursor: pointer;
+}
+.jam-zbtn:hover {
+  background: var(--jam-hover);
+}
+.jam-zbtn svg {
+  width: 20px;
+  height: 20px;
+}
+.jam-help {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--jam-white);
+  color: var(--jam-icon);
+  box-shadow: var(--jam-shadow);
+  cursor: pointer;
+}
+.jam-help svg {
+  width: 20px;
+  height: 20px;
+}
+.jam-zoomlabel {
+  order: -1;
+  height: 30px;
+  min-width: 52px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 17px;
+  background: var(--jam-white);
+  color: var(--jam-text);
+  font-size: 11px;
+  font-weight: 450;
+  box-shadow: var(--jam-shadow);
+  cursor: pointer;
+}
+.jam-zoomlabel:hover {
+  background: #f5f5f5;
+}
+
+/* ---------- comments side panel ---------- */
+
+.jam-comments {
+  position: absolute;
+  top: 72px;
+  right: 12px;
+  bottom: 72px;
+  z-index: 15;
+  width: 320px;
+  overflow: auto;
+  border-radius: 13px;
+  background: var(--jam-white);
+  box-shadow: var(--jam-shadow);
+  user-select: text;
+}
+
+/* ---------- shortcuts dialog (Modal is portalled to body, so unscoped class) ---------- */
+
+.jam-shortcuts .jam-sc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.jam-shortcuts h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 550;
+}
+.jam-shortcuts dl {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.jam-shortcuts dl > div {
+  display: grid;
+  gap: 2px;
+}
+.jam-shortcuts dt {
+  font-size: 12px;
+}
+.jam-shortcuts dd {
+  margin: 0;
+}
+.jam-shortcuts kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #f0f0f0;
+  font: inherit;
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.7);
+}
+@media (max-width: 640px) {
+  .jam-shortcuts .jam-sc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* share dialog (portalled to body) picks up the board purple while a board is open */
+:root:has(.jam) .collab-share .collab-btn-primary {
+  background: #9747ff;
+  border-color: #9747ff;
+}
+:root:has(.jam) .collab-share .collab-btn-primary:hover:not(:disabled) {
+  background: #8a3df5;
+}
+
+/* ---- night mode (<html data-theme="dark">): light pills turn dark; the already-dark toolbars stay ---- */
+:root[data-theme='dark'] .jam {
+  --jam-bg: #1e1e1e;
+  --jam-dot: #4a4a4a;
+  --jam-white: #2c2c2c;
+  --jam-icon: rgba(255, 255, 255, 0.9);
+  --jam-text: rgba(255, 255, 255, 0.9);
+  --jam-muted: rgba(255, 255, 255, 0.55);
+  --jam-hover: rgba(255, 255, 255, 0.08);
+  --jam-dark: #383838;
+  --jam-dark-2: #444444;
+  --jam-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.5);
+  --jam-shadow-pop: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 2px 8px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+:root[data-theme='dark'] .jam-spinner {
+  border-color: #3a3a3a;
+  border-top-color: var(--jam-purple);
+}
+:root[data-theme='dark'] .jam-filename:focus {
+  background: #1e1e1e;
+}
+:root[data-theme='dark'] .jam-badge {
+  background: rgba(151, 71, 255, 0.22);
+  color: #c9a6ff;
+}
+:root[data-theme='dark'] .jam-vdiv,
+:root[data-theme='dark'] .jam-bdiv {
+  background: rgba(255, 255, 255, 0.12);
+}
+:root[data-theme='dark'] .jam-more > .jam-tbtn,
+:root[data-theme='dark'] .jam-bottom .jam-more .jam-tbtn,
+:root[data-theme='dark'] .jam-zoomlabel:hover {
+  background: #3a3a3a;
+}
+:root[data-theme='dark'] .jam-shortcuts kbd {
+  background: #3a3a3a;
+  color: rgba(255, 255, 255, 0.8);
+}
+/* marker glyph: dark barrel with a white tip, matching the night ink */
+:root[data-theme='dark'] .jam-pen-top {
+  stop-color: #6a6a6a;
+}
+:root[data-theme='dark'] .jam-pen-bottom {
+  stop-color: #4a4a4a;
+}
+:root[data-theme='dark'] .jam-pen-body {
+  stroke: #7a7a7a;
+}
+:root[data-theme='dark'] .jam-pen-tip {
+  fill: #f5f5f5;
+}

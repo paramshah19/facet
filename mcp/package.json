@@ -1,0 +1,22 @@
+{
+  "name": "@facet/mcp",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Lets Claude read and edit Facet boards (an MCP server that talks to a running Facet).",
+  "type": "module",
+  "bin": { "facet-mcp": "src/index.ts" },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@facet/shared": "*",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "yjs": "^13.6.20",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "@types/node": "^22.10.0"
+  }
+}
