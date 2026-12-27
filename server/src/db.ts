@@ -129,7 +129,7 @@ const MIGRATIONS: string[] = [
   `,
   // 2: file kind (design file vs whiteboard). Existing files keep being design files.
   `ALTER TABLE files ADD COLUMN kind TEXT NOT NULL DEFAULT 'design' CHECK (kind IN ('design', 'board'));`,
-  // 3: connection keys (API keys) so tools like the Claude MCP server can act as a user. Only a hash is stored.
+  // 3: connection keys (API keys) so tools like the Facet MCP server can act as a user. Only a hash is stored.
   `
   CREATE TABLE api_keys (
     id TEXT PRIMARY KEY,

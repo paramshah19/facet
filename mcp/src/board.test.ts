@@ -27,13 +27,13 @@ describe('colours', () => {
 });
 
 describe('stickies', () => {
-  it('adds notes with text, colour and the author "Claude"', () => {
+  it('adds notes with text, colour and the author "Agent"', () => {
     const d = fresh();
     const [id] = addStickies(d, undefined, [{ text: 'Idea', color: 'blue' }]);
     const n = d.getNode(id)!;
     expect(n.type).toBe('sticky');
     expect(n.characters).toBe('Idea');
-    expect(n.authorName).toBe('Claude');
+    expect(n.authorName).toBe('Agent');
     expect(n.fills?.[0]).toMatchObject({ type: 'solid', color: '#b3e1ff' });
     expect(n.parentId).toBe(page(d).id);
   });

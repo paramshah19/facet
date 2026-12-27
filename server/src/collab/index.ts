@@ -167,7 +167,7 @@ class Room {
     }
   }
 
-  /** Applies an edit made outside a socket (the Claude connection): everyone connected sees it now, and it is saved. */
+  /** Applies an edit made outside a socket (the agent connection): everyone connected sees it now, and it is saved. */
   applyExternal(update: Uint8Array, userId: string): void {
     this.lastWriter = userId;
     Y.applyUpdate(this.doc, update, EXTERNAL_ORIGIN);

@@ -1,4 +1,4 @@
-// End to end: a real Facet server over HTTP, the real MCP server, and an MCP client calling the tools like Claude does.
+// End to end: a real Facet server over HTTP, the real MCP server, and an MCP client calling the tools like an agent does.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
@@ -49,10 +49,10 @@ afterAll(async () => {
 });
 
 const versions = async (fileId: string) => (await owner.json<{ versions: Version[] }>(owner.get(`/api/files/${fileId}/versions`))).versions;
-const snapshots = async (fileId: string) => (await versions(fileId)).filter((v) => v.label === 'Before Claude edit');
+const snapshots = async (fileId: string) => (await versions(fileId)).filter((v) => v.label === 'Before agent edit');
 
 describe('Facet MCP server', () => {
-  it('lists the tools Claude needs', async () => {
+  it('lists the tools an agent needs', async () => {
     const { tools } = await claude.listTools();
     expect(tools.map((t) => t.name).sort()).toEqual(
       ['add_connectors', 'add_sections', 'add_shapes', 'add_stickies', 'create_board', 'delete_items', 'facet_status', 'get_board', 'list_boards', 'update_item'].sort(),
@@ -109,7 +109,7 @@ describe('Facet MCP server', () => {
     expect(last.data.counts).toEqual({ sticky: 3 });
   });
 
-  it('saves a "Before Claude edit" version for every change, and one restores the board to how it was', async () => {
+  it('saves a "Before agent edit" version for every change, and one restores the board to how it was', async () => {
     const { data } = await call(claude, 'create_board', { name: 'Undo test' });
     const fileId: string = data.id;
     expect(await snapshots(fileId)).toHaveLength(0);

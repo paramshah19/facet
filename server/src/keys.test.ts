@@ -1,4 +1,4 @@
-// Connection keys (used by the Claude MCP server) and the live-update route that shows its edits in open boards.
+// Connection keys (used by the Facet MCP server) and the live-update route that shows its edits in open boards.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import WebSocket from 'ws';
 import * as Y from 'yjs';

@@ -1,4 +1,4 @@
-// The MCP server: the tools Claude sees. Each one calls Facet through FacetClient.
+// The MCP server: the tools the agent sees. Each one calls Facet through FacetClient.
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import {
@@ -47,7 +47,7 @@ export function createFacetMcpServer(client: FacetClient): McpServer {
     {
       instructions:
         'Facet is a whiteboard app (like FigJam). Use list_boards to find a board, get_board to read it, and the add_/update_/delete_ tools to change it. ' +
-        'Every change saves a "Before Claude edit" version first, so the owner can undo it from version history. Coordinates are in page pixels; ' +
+        'Every change saves a "Before agent edit" version first, so the owner can undo it from version history. Coordinates are in page pixels; ' +
         'a sticky note is 240x240 and a default shape is 160x100. Leave x and y out to have new items placed in a tidy grid below what is already there.',
     },
   );
@@ -56,7 +56,7 @@ export function createFacetMcpServer(client: FacetClient): McpServer {
     'facet_status',
     {
       title: 'Check the Facet connection',
-      description: 'Checks that Facet is running and the connection key works. Returns who Claude is signed in as.',
+      description: 'Checks that Facet is running and the connection key works. Returns who the agent is signed in as.',
       annotations: { readOnlyHint: true },
     },
     () => run(async () => ({ connected: true, url: client.baseUrl, user: (await client.me()).email })),

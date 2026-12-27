@@ -44,7 +44,7 @@ export function registerContentRoutes(app: FastifyInstance, ctx: AppContext): vo
     },
   );
 
-  // Same as PUT content, but anyone who has the file open sees the change immediately (used by the Claude connection).
+  // Same as PUT content, but anyone who has the file open sees the change immediately (used by the agent connection).
   app.put<{ Params: { fileId: string } }>(
     '/api/files/:fileId/content/live',
     { bodyLimit: MAX_CONTENT_BYTES },
