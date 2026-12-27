@@ -1,4 +1,4 @@
-// Connection keys: let a tool (the Claude MCP server) act as the signed-in user. Managed from the browser only.
+// Connection keys: let a tool (the Facet MCP server) act as the signed-in user. Managed from the browser only.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { FastifyInstance, FastifyRequest } from 'fastify';

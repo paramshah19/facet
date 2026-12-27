@@ -4,7 +4,7 @@ import { FacetDoc, type FileMeta, type Project, type Team, type User } from '@fa
 
 export class FacetError extends Error {}
 
-export const SNAPSHOT_LABEL = 'Before Claude edit';
+export const SNAPSHOT_LABEL = 'Before agent edit';
 
 export class FacetClient {
   readonly baseUrl: string;
@@ -40,7 +40,7 @@ export class FacetClient {
     } catch {
       /* keep the status message */
     }
-    if (res.status === 401) message = 'Facet did not accept the connection key. Create a new one in Facet > Settings > Connect to Claude and update FACET_KEY.';
+    if (res.status === 401) message = 'Facet did not accept the connection key. Create a new one in Facet > Settings > Connect an agent and update FACET_KEY.';
     throw new FacetError(message);
   }
 
@@ -101,7 +101,7 @@ export class FacetClient {
   /** Reads a board, for tools that only look. */
   async read<T>(fileId: string, fn: (doc: FacetDoc, file: FileMeta) => T): Promise<T> {
     const file = await this.getFile(fileId);
-    if (file.kind !== 'board') throw new FacetError(`"${file.name}" is a design file, not a board. Claude can only use boards.`);
+    if (file.kind !== 'board') throw new FacetError(`"${file.name}" is a design file, not a board. Agents can only use boards.`);
     const doc = await this.load(fileId);
     try {
       return fn(doc, file);
@@ -111,13 +111,13 @@ export class FacetClient {
   }
 
   /**
-   * Makes a change to a board: checks you can edit it, saves a "Before Claude edit" version (so you can undo it from
+   * Makes a change to a board: checks you can edit it, saves a "Before agent edit" version (so you can undo it from
    * version history), applies `fn`, and sends just the difference.
    */
   async edit<T>(fileId: string, fn: (doc: FacetDoc, file: FileMeta) => T): Promise<T> {
     const file = await this.getFile(fileId);
-    if (file.kind !== 'board') throw new FacetError(`"${file.name}" is a design file, not a board. Claude can only use boards.`);
-    if (file.role === 'viewer') throw new FacetError(`You only have view access to "${file.name}", so Claude cannot change it.`);
+    if (file.kind !== 'board') throw new FacetError(`"${file.name}" is a design file, not a board. Agents can only use boards.`);
+    if (file.role === 'viewer') throw new FacetError(`You only have view access to "${file.name}", so your agent cannot change it.`);
     if (file.deletedAt) throw new FacetError(`"${file.name}" is in the trash.`);
     const doc = await this.load(fileId);
     try {

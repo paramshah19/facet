@@ -1,4 +1,4 @@
-// Settings card: connect Facet to Claude. Creates a connection key and shows the ready-to-paste setup (once).
+// Settings card: connect Facet to an AI agent. Creates a connection key and shows the ready-to-paste setup (once).
 import { useCallback, useEffect, useId, useState, type FormEvent } from 'react';
 import type { ApiKeyInfo, CreateKeyResponse, McpSetup } from '@facet/shared';
 import { api } from '../app/api';
@@ -10,7 +10,7 @@ export function claudeCodeCommand(setup: McpSetup): string {
   return `claude mcp add facet --scope user --env FACET_URL=${setup.env.FACET_URL} --env FACET_KEY=${setup.env.FACET_KEY} -- ${setup.command} ${setup.args.map(q).join(' ')}`;
 }
 
-/** The block for Claude Desktop's claude_desktop_config.json. */
+/** The mcpServers block used by Claude Desktop, Cursor and other MCP apps. */
 export function claudeDesktopConfig(setup: McpSetup): string {
   return JSON.stringify({ mcpServers: { facet: { command: setup.command, args: setup.args, env: setup.env } } }, null, 2);
 }
@@ -49,7 +49,7 @@ function CopyBlock({ label, text }: { label: string; text: string }) {
 export default function ConnectClaude() {
   const toast = useToast();
   const [keys, setKeys] = useState<ApiKeyInfo[] | null>(null);
-  const [name, setName] = useState('Claude');
+  const [name, setName] = useState('My agent');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fresh, setFresh] = useState<CreateKeyResponse | null>(null);
@@ -99,11 +99,11 @@ export default function ConnectClaude() {
     <section className="dash-card" aria-labelledby="set-claude">
       <div className="dash-card__head">
         <h2 id="set-claude" className="dash-card__title">
-          Connect to Claude
+          Connect an agent
         </h2>
         <p className="dash-card__desc">
-          Let Claude read and edit your boards: add sticky notes, shapes and arrows, and tidy things up. Claude can only see what you can see. Before every
-          change Facet saves a version called “Before Claude edit”, so you can undo it from version history.
+          Let your AI agent read and edit your boards: add sticky notes, shapes and arrows, and tidy things up. It can only see what you can see. Before every
+          change Facet saves a version called “Before agent edit”, so you can undo it from version history.
         </p>
       </div>
 
@@ -113,9 +113,9 @@ export default function ConnectClaude() {
             <strong>Copy this now.</strong> Facet only keeps a scrambled copy of the key, so it cannot be shown again. If you lose it, revoke it and make a new one.
           </p>
           <CopyBlock label="Claude Code: paste this in a terminal" text={claudeCodeCommand(fresh.setup)} />
-          <CopyBlock label="Claude Desktop: add this to claude_desktop_config.json, then restart Claude" text={claudeDesktopConfig(fresh.setup)} />
+          <CopyBlock label="Claude Desktop, Cursor and other MCP apps: add this to the MCP config, then restart the app" text={claudeDesktopConfig(fresh.setup)} />
           <p className="dash-card__desc">
-            Then ask Claude: “Use facet_status to check the Facet connection.” Facet needs to be open for Claude to reach it.
+            Then ask your agent: “Use facet_status to check the Facet connection.” Facet needs to be open for your agent to reach it.
           </p>
           <button type="button" className="dash-btn dash-btn--sm" onClick={() => setFresh(null)}>
             I’ve copied it

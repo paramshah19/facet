@@ -2,7 +2,7 @@
   "name": "@facet/mcp",
   "private": true,
   "version": "0.1.0",
-  "description": "Lets Claude read and edit Facet boards (an MCP server that talks to a running Facet).",
+  "description": "Lets AI agents read and edit Facet boards (an MCP server that talks to a running Facet).",
   "type": "module",
   "bin": { "facet-mcp": "src/index.ts" },
   "scripts": {

@@ -141,7 +141,7 @@ interface ApiKeyRow {
   last_used_at: number | null;
 }
 
-/** Connection keys: long random secrets that let a tool (like the Claude MCP server) act as one user. Revocable. */
+/** Connection keys: long random secrets that let a tool (like the Facet MCP server) act as one user. Revocable. */
 export class ApiKeys {
   constructor(
     private readonly db: Db,

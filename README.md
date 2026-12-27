@@ -23,15 +23,15 @@ If a Facet server is already running on :3001 (for example `npm run dev`), the a
 - **After pulling new code:** run `npm run build`, then reopen Facet. After changing `desktop/`, run `npm run package --prefix desktop`.
 - **No Electron?** If `desktop/out` doesn't exist, the shortcut falls back to `launcher/facet.vbs`, which opens Facet in a Chrome or Edge app window.
 
-## Connect Facet to Claude
+## Connect an AI agent
 
-Let Claude read and edit your boards (sticky notes, shapes, sections, arrows).
+Let any agent that supports MCP (the Model Context Protocol) read and edit your boards: sticky notes, shapes, sections and arrows.
 
-1. Open Facet > **Settings** > **Connect to Claude** > **Create connection key**.
-2. Copy the Claude Code command (or the Claude Desktop config block) it shows. The key is shown once.
-3. Keep Facet open. In Claude, ask: "Use facet_status to check the Facet connection."
+1. Open Facet > **Settings** > **Connect an agent** > **Create connection key**.
+2. Copy the setup it shows: the Claude Code command, or the `mcpServers` JSON block used by Claude Desktop, Cursor and many other MCP apps. If your agent uses a different config format, enter the same command, arguments and environment values. The key is shown once.
+3. Keep Facet open. Ask your agent: "Use facet_status to check the Facet connection."
 
-Claude can only see what you can see. Before every change Facet saves a version called "Before Claude edit", so you can undo from version history. Revoke a key in the same Settings card. The MCP server is in `mcp/` (tools: `facet_status`, `list_boards`, `get_board`, `create_board`, `add_stickies`, `add_shapes`, `add_sections`, `add_connectors`, `update_item`, `delete_items`). To try things without touching your real boards: `node scripts/test-server.mjs` (port 3111, throwaway data).
+Your agent can only see what you can see. Before every change Facet saves a version called "Before agent edit", so you can undo from version history. Revoke a key in the same Settings card. The MCP server is in `mcp/` (tools: `facet_status`, `list_boards`, `get_board`, `create_board`, `add_stickies`, `add_shapes`, `add_sections`, `add_connectors`, `update_item`, `delete_items`). To try things without touching your real boards: `node scripts/test-server.mjs` (port 3111, throwaway data).
 
 ## Develop
 

@@ -1,5 +1,5 @@
-// Board operations for the Claude connection. Pure functions on a FacetDoc, so they are easy to test without a server.
-// They reuse the board's own helpers (connector routing, sticky colours) so what Claude draws matches what you draw.
+// Board operations for the agent connection. Pure functions on a FacetDoc, so they are easy to test without a server.
+// They reuse the board's own helpers (connector routing, sticky colours) so what an agent draws matches what you draw.
 import { apply, solid, type BoardShapeType, type FacetDoc, type SceneNode } from '@facet/shared';
 import { createConnector, gluedEnd, pickSide, nodeCenter, isAttachable } from '../../web/src/board/engine/connectors';
 import { STICKY_COLORS } from '../../web/src/board/ui/logic';
@@ -85,7 +85,7 @@ function pagePos(doc: FacetDoc, n: SceneNode): { x: number; y: number } {
   return { x: Math.round(p.x), y: Math.round(p.y) };
 }
 
-/** The nodes on a page that Claude can see and edit: stickies, shapes, connectors and sections. */
+/** The nodes on a page that an agent can see and edit: stickies, shapes, connectors and sections. */
 export function boardNodes(doc: FacetDoc, pageId: string): SceneNode[] {
   const out: SceneNode[] = [];
   const walk = (parentId: string) => {
@@ -177,7 +177,7 @@ export interface ConnectorInput {
   toSide?: Side;
 }
 
-export function addStickies(doc: FacetDoc, pageId: string | undefined, items: StickyInput[], authorName = 'Claude'): string[] {
+export function addStickies(doc: FacetDoc, pageId: string | undefined, items: StickyInput[], authorName = 'Agent'): string[] {
   checkCount(items.length, 'sticky note');
   const page = resolvePage(doc, pageId);
   const colors = items.map((it) => resolveColor(it.color));

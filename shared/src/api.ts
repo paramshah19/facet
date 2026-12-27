@@ -169,7 +169,7 @@ export interface PresenceState {
   viewport?: { x: number; y: number; zoom: number; width: number; height: number };
 }
 
-// ---- connection keys (let Claude, via the Facet MCP server, act as you) ----
+// ---- connection keys (let an AI agent, via the Facet MCP server, act as you) ----
 
 export interface ApiKeyInfo {
   id: string;

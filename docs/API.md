@@ -15,8 +15,8 @@ State-changing requests must send `content-type: application/json` (or octet-str
 - `GET /api/auth/me` → `{ user }`
 - `PATCH /api/auth/me` `UpdateMeBody` → `{ user }` (password change needs currentPassword)
 
-## Connection keys (for Claude / MCP)
-Keys let a tool act as you. Create and revoke them in the app (Settings > Connect to Claude). Only a browser session can manage keys: a key itself gets 403 here.
+## Connection keys (for agents / MCP)
+Keys let a tool act as you. Create and revoke them in the app (Settings > Connect an agent). Only a browser session can manage keys: a key itself gets 403 here.
 - `GET /api/keys` → `{ keys: ApiKeyInfo[] }` (name, prefix, createdAt, lastUsedAt; never the secret)
 - `POST /api/keys` `{ name }` → `{ key, secret, setup }`. `secret` (`fk_...`) is shown once; only a hash is stored. `setup` is the command to start the MCP server. Max 10 keys per user (400 `too_many_keys`).
 - `DELETE /api/keys/:keyId` → 204 (404 if it is not yours). The key stops working immediately.
@@ -53,7 +53,7 @@ Keys let a tool act as you. Create and revoke them in the app (Settings > Connec
 ### Content
 - `GET /api/files/:fileId/content` → `application/octet-stream` Yjs update (full state)
 - `PUT /api/files/:fileId/content` body `application/octet-stream` Yjs update → `{ ok: true, updatedAt }`. Server MERGES into stored state (never overwrites). Editor role required. Max 50 MB.
-- `PUT /api/files/:fileId/content/live` body `application/octet-stream` Yjs update → `{ ok: true, updatedAt }`. Like PUT content, but if the file is open in someone's window the update is applied to the live room, so they see it right away (used by the Claude connection). Editor role required.
+- `PUT /api/files/:fileId/content/live` body `application/octet-stream` Yjs update → `{ ok: true, updatedAt }`. Like PUT content, but if the file is open in someone's window the update is applied to the live room, so they see it right away (used by the agent connection). Editor role required.
 - `PUT /api/files/:fileId/thumbnail` body `image/png` → 204. `GET /api/files/:fileId/thumbnail` → png (404 when none).
 
 ### Versions (history)
